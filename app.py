@@ -16,5 +16,9 @@ def add_claim():
 @app.route('/view')
 def view():
     return {"claims": claims}
+@app.route('/update/<int:index>', methods=['PUT'])
+def update(index):
+    claims[index]['status'] = "Approved"
+    return {"msg": "updated"}
 
 app.run(host='0.0.0.0', port=5000)
